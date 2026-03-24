@@ -1,0 +1,76 @@
+.app-container {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--color-bg-secondary);
+  position: fixed;
+  width: 100%;
+}
+
+body.dark-mode .app-container {
+  background-color: #0f0f1e;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 250px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2rem;
+  padding-left: 2rem;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: max(2rem, var(--safe-area-inset-bottom));
+}
+
+/* Scrollbar styling */
+.app-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.app-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-content::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+.app-content::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0;
+    padding-top: var(--safe-area-inset-top);
+  }
+
+  .app-content {
+    padding: 1.5rem 1rem;
+    padding-top: 5rem;
+    padding-bottom: max(1.5rem, calc(1.5rem + var(--safe-area-inset-bottom)));
+  }
+}
+
+/* Loading Screen */
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--color-bg-primary);
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}

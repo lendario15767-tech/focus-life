@@ -1,0 +1,79 @@
+{
+  "name": "Focus Life - Transforme sua Vida",
+  "short_name": "Focus Life",
+  "description": "Aplicativo completo de organização pessoal. Gerencie tarefas, hábitos, estudos, finanças e notas em um só lugar.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#6C63FF",
+  "background_color": "#FFFFFF",
+  "categories": ["productivity", "lifestyle"],
+  "screenshots": [
+    {
+      "src": "/screenshot192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/screenshot512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Novas Tarefas",
+      "short_name": "Tarefas",
+      "description": "Crie e gerencie suas tarefas",
+      "url": "/tasks",
+      "icons": [{ "src": "/icon-shortcut-tasks.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Hábitos",
+      "short_name": "Hábitos",
+      "description": "Acompanhe seus hábitos diários",
+      "url": "/habits",
+      "icons": [{ "src": "/icon-shortcut-habits.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Finanças",
+      "short_name": "Finanças",
+      "description": "Gerencie sua renda e despesas",
+      "url": "/finances",
+      "icons": [{ "src": "/icon-shortcut-finances.png", "sizes": "192x192" }]
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

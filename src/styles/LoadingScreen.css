@@ -1,0 +1,149 @@
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ============ SPINNER ============ */
+
+.loading-spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-ring {
+  width: 70px;
+  height: 70px;
+  border: 3px solid rgba(108, 99, 255, 0.2);
+  border-top: 3px solid var(--color-primary);
+  border-right: 3px solid var(--color-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+}
+
+/* ============ DOTS ============ */
+
+.loading-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 10px rgba(108, 99, 255, 0.5);
+}
+
+/* ============ TEXT ============ */
+
+.loading-text {
+  font-size: 16px;
+  color: var(--color-text-primary);
+  letter-spacing: 2px;
+  font-weight: 500;
+  margin: 0;
+  text-align: center;
+}
+
+/* ============ PROGRESS BAR ============ */
+
+.loading-progress {
+  position: absolute;
+  bottom: 2rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  box-shadow: 0 0 10px var(--color-primary);
+  max-width: 300px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ============ MOBILE ============ */
+
+@media (max-width: 768px) {
+  .loading-spinner {
+    width: 60px;
+    height: 60px;
+  }
+
+  .spinner-ring {
+    width: 50px;
+    height: 50px;
+    border-width: 2px;
+  }
+
+  .loading-text {
+    font-size: 14px;
+  }
+
+  .loading-progress {
+    bottom: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .loading-container {
+    gap: 1.5rem;
+  }
+
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+  }
+
+  .spinner-ring {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .loading-text {
+    font-size: 13px;
+  }
+}
+
+/* ============ DARK MODE ============ */
+
+[data-theme='dark'] .loading-screen {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+[data-theme='dark'] .loading-text {
+  color: #e0e0e0;
+}
+
+[data-theme='dark'] .spinner-ring {
+  border-color: rgba(108, 99, 255, 0.15);
+  box-shadow: 0 0 20px rgba(108, 99, 255, 0.2);
+}
+
+[data-theme='dark'] .dot {
+  box-shadow: 0 0 10px rgba(108, 99, 255, 0.4);
+}
