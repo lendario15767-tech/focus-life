@@ -13,8 +13,12 @@
   --color-bg-light: #FFFFFF;
   --color-bg-dark: #0F0F1E;
   --color-bg-secondary: #F8F8F8;
+  --color-bg-primary: #FFFFFF;
+  --color-bg-card: #FFFFFF;
   --color-text-dark: #1A1A1A;
   --color-text-light: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B7280;
   --color-text-gray: #6B7280;
   --color-border: #E5E7EB;
   --color-success: #10B981;
@@ -59,10 +63,41 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Text Selection - prevent blue highlight covering text */
+::selection {
+  background: rgba(108, 99, 255, 0.25);
+  color: inherit;
+}
+
+::-moz-selection {
+  background: rgba(108, 99, 255, 0.25);
+  color: inherit;
+}
+
+/* Chrome autofill override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text-dark);
+  -webkit-box-shadow: 0 0 0px 1000px var(--color-bg-light) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Dark Mode */
 body.dark-mode {
   background-color: var(--color-bg-dark);
   color: var(--color-text-light);
+  --color-bg-primary: #0F0F1E;
+  --color-bg-card: #1a1a2e;
+  --color-text-primary: #E0E0E0;
+  --color-text-secondary: #9CA3AF;
+}
+
+body.dark-mode input:-webkit-autofill,
+body.dark-mode input:-webkit-autofill:hover,
+body.dark-mode input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #E0E0E0;
+  -webkit-box-shadow: 0 0 0px 1000px #1a1a2e inset;
 }
 
 #root {

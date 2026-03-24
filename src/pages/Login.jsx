@@ -58,7 +58,7 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     setLoading(true);
@@ -87,44 +87,22 @@ const Login = () => {
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.4,
-        staggerChildren: 0.05
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 10 },
-    visible: { opacity: 1, y: 0 }
-  };
-
   return (
-    <motion.div 
-      className="login-container"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.3 }}
-    >
-      <motion.div 
+    <div className="login-container">
+      <motion.div
         className="login-card"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
       >
         {/* Header */}
-        <motion.div className="login-header" variants={itemVariants}>
+        <div className="login-header">
           <h1>Focus Life</h1>
           <p>Transforme sua vida em 28 dias</p>
-        </motion.div>
+        </div>
 
         {/* Tabs */}
-        <motion.div className="login-tabs" variants={itemVariants}>
+        <div className="login-tabs">
           <button
             className={`tab ${isLogin ? 'active' : ''}`}
             onClick={() => setIsLogin(true)}
@@ -137,13 +115,13 @@ const Login = () => {
           >
             Cadastro
           </button>
-        </motion.div>
+        </div>
 
         {/* Form */}
-        <motion.form onSubmit={handleSubmit} variants={containerVariants}>
+        <form onSubmit={handleSubmit}>
           {/* Display Name (Registro) */}
           {!isLogin && (
-            <motion.div className="form-group" variants={itemVariants}>
+            <div className="form-group">
               <label htmlFor="displayName">
                 <MdPerson /> Nome Completo
               </label>
@@ -156,11 +134,11 @@ const Login = () => {
                 placeholder="João Silva"
                 disabled={loading}
               />
-            </motion.div>
+            </div>
           )}
 
           {/* Email */}
-          <motion.div className="form-group" variants={itemVariants}>
+          <div className="form-group">
             <label htmlFor="email">
               <MdEmail /> Email
             </label>
@@ -173,10 +151,10 @@ const Login = () => {
               placeholder="seu@email.com"
               disabled={loading}
             />
-          </motion.div>
+          </div>
 
           {/* Password */}
-          <motion.div className="form-group" variants={itemVariants}>
+          <div className="form-group">
             <label htmlFor="password">
               <MdLock /> Senha
             </label>
@@ -199,11 +177,11 @@ const Login = () => {
                 {showPassword ? <MdVisibilityOff /> : <MdVisibility />}
               </button>
             </div>
-          </motion.div>
+          </div>
 
           {/* Confirm Password (Registro) */}
           {!isLogin && (
-            <motion.div className="form-group" variants={itemVariants}>
+            <div className="form-group">
               <label htmlFor="confirmPassword">
                 <MdLock /> Confirmar Senha
               </label>
@@ -216,17 +194,14 @@ const Login = () => {
                 placeholder="••••••••"
                 disabled={loading}
               />
-            </motion.div>
+            </div>
           )}
 
           {/* Submit Button */}
-          <motion.button
+          <button
             type="submit"
             className="login-button"
             disabled={loading}
-            variants={itemVariants}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
           >
             {loading ? (
               <>
@@ -236,58 +211,40 @@ const Login = () => {
             ) : (
               isLogin ? 'Entrar' : 'Criar Conta'
             )}
-          </motion.button>
-        </motion.form>
+          </button>
+        </form>
 
         {/* Footer */}
-        <motion.div className="login-footer" variants={itemVariants}>
+        <div className="login-footer">
           {isLogin ? (
-            <>
-              <p>Novo por aqui? <button 
-                type="button"
-                className="link-button"
-                onClick={() => setIsLogin(false)}
-              >
-                Criar conta
-              </button></p>
-            </>
+            <p>Novo por aqui? <button
+              type="button"
+              className="link-button"
+              onClick={() => setIsLogin(false)}
+            >
+              Criar conta
+            </button></p>
           ) : (
-            <>
-              <p>Já tem conta? <button 
-                type="button"
-                className="link-button"
-                onClick={() => setIsLogin(true)}
-              >
-                Faça login
-              </button></p>
-            </>
+            <p>Já tem conta? <button
+              type="button"
+              className="link-button"
+              onClick={() => setIsLogin(true)}
+            >
+              Faça login
+            </button></p>
           )}
-        </motion.div>
+        </div>
 
         {/* Demo Info */}
-        <motion.div className="demo-info" variants={itemVariants}>
-          <p>📧 Demo: <code>test@example.com</code> | 🔑 Senha: <code>123456</code></p>
-        </motion.div>
+        <div className="demo-info">
+          <p>Demo: <code>test@example.com</code> | Senha: <code>123456</code></p>
+        </div>
       </motion.div>
 
-      {/* Decorative Elements */}
-      <motion.div 
-        className="decoration decoration-1"
-        animate={{
-          y: [0, -30, 0],
-          opacity: [0.1, 0.3, 0.1]
-        }}
-        transition={{ duration: 4, repeat: Infinity }}
-      />
-      <motion.div 
-        className="decoration decoration-2"
-        animate={{
-          y: [0, 30, 0],
-          opacity: [0.1, 0.3, 0.1]
-        }}
-        transition={{ duration: 5, repeat: Infinity }}
-      />
-    </motion.div>
+      {/* Subtle Decorative Elements */}
+      <div className="decoration decoration-1" />
+      <div className="decoration decoration-2" />
+    </div>
   );
 };
 
